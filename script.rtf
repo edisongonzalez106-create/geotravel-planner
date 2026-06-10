@@ -1,0 +1,113 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 /**\
+ * ENGINE ULTIMATE GEO-TRAVELLER 2026 (CORRECCI\'d3N DE RENDERIZADO DE MAPAS)\
+ */\
+\
+const GlobalPlacesRegistry = \{\
+    "Estados Unidos": ["Nueva York", "Miami", "Chicago", "Los \'c1ngeles", "Boston", "San Francisco", "Orlando"],\
+    "Espa\'f1a": ["Madrid", "Barcelona", "Sevilla", "Valencia", "Ibiza", "M\'e1laga"],\
+    "Francia": ["Par\'eds", "Lyon", "Marsella", "Niza", "Burdeos"],\
+    "Italia": ["Roma", "Mil\'e1n", "Venecia", "Florencia", "N\'e1poles"],\
+    "M\'e9xico": ["Ciudad de M\'e9xico", "Canc\'fan", "Guadalajara", "Monterrey", "Tulum"],\
+    "Rep\'fablica Dominicana": ["Santo Domingo", "Punta Cana", "Santiago", "Las Terrenas", "Puerto Plata"]\
+\};\
+\
+const LocalMapsPrecisionDatabase = [\
+    \{ name: "Times Square", address: "Times Square, New York, NY 10036", img: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=500" \},\
+    \{ name: "Bryant Park", address: "Bryant Park, New York, NY 10018", img: "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?w=500" \},\
+    \{ name: "Miami Beach Boardwalk", address: "Miami Beach, FL 33140", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500" \}\
+];\
+\
+const CategoryImageFallbackHub = \{\
+    "Atracci\'f3n": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=500",\
+    "Transporte": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=500",\
+    "Comida": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500",\
+    "Alojamiento": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500"\
+\};\
+\
+const DefaultSeedData = [\
+    \{\
+        id: "trip_ny_2026",\
+        city: "Nueva York",\
+        country: "Estados Unidos",\
+        daysCount: 4,\
+        itinerary: \{\
+            day0: [\{ name: "Times Square", time: "09:00 AM", type: "Caminando", category: "Atracci\'f3n", cost: 0.00, notes: "Recorrido inicial", query: "Times Square, New York", img: "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=500" \}]\
+        \}\
+    \}\
+];\
+\
+class TravelAppManager \{\
+    constructor() \{\
+        this.trips = JSON.parse(localStorage.getItem("DATA_PLANNER_2026")) || DefaultSeedData;\
+        this.activeTripId = null;\
+        this.activeDayKey = "day0";\
+        this.initDOM();\
+        this.initSwipeGestures();\
+    \}\
+\
+    initDOM() \{\
+        this.welcomeScreen = document.getElementById("screen-welcome");\
+        this.hubScreen = document.getElementById("screen-hub");\
+        this.mapScreen = document.getElementById("screen-map-companion");\
+        this.tripModal = document.getElementById("modal-trip-form");\
+        this.stopModal = document.getElementById("modal-stop-form");\
+        this.cardsRoot = document.getElementById("timeline-cards-root");\
+        this.bindEvents();\
+        this.evaluateRoutingState();\
+    \}\
+\
+    bindEvents() \{\
+        document.addEventListener("click", (e) => \{\
+            if (e.target.id === "btn-trigger-create" || e.target.id === "btn-hub-add") this.openTripModal();\
+            if (e.target.id === "btn-add-stop") this.openStopModal();\
+        \});\
+        document.getElementById("btn-save-stop").addEventListener("click", () => this.saveStopData());\
+        // ...resto de tus eventos bindEvents...\
+    \}\
+\
+    // CORRECCI\'d3N DE MAPA: Concatenaci\'f3n cl\'e1sica segura\
+    renderMapRoute(singleQuery = null, singleName = null) \{\
+        const mapContainer = document.getElementById("google-map-canvas");\
+        const toast = document.getElementById("map-status-toast");\
+        const trip = this.trips.find(t => t.id === this.activeTripId);\
+        const stops = trip.itinerary[this.activeDayKey] || [];\
+\
+        if (stops.length === 0) \{\
+            mapContainer.innerHTML = '<div style="padding:20px; text-align:center;">Agrega una parada</div>';\
+            return;\
+        \}\
+\
+        // Construcci\'f3n de URL sin usar llaves de template strings para evitar errores de sintaxis\
+        let mapUrl = "https://www.google.com/maps/embed/v1/place?key=TU_API_KEY_AQUI&q=";\
+        \
+        if (singleQuery) \{\
+            mapUrl += encodeURIComponent(singleQuery);\
+            toast.innerText = "Foco: " + singleName;\
+        \} else \{\
+            // Si hay ruta, usamos la vista de direcciones\
+            mapUrl = "https://www.google.com/maps/embed/v1/directions?key=TU_API_KEY_AQUI&origin=" + \
+                     encodeURIComponent(stops[0].query) + \
+                     "&destination=" + encodeURIComponent(stops[stops.length - 1].query);\
+            toast.innerText = "Ruta activa";\
+        \}\
+\
+        // Inyecci\'f3n directa del iframe\
+        mapContainer.innerHTML = '<iframe width="100%" height="100%" frameborder="0" src="' + mapUrl + '"></iframe>';\
+    \}\
+\
+    // ...resto de m\'e9todos...\
+    initSwipeGestures() \{ /* tu c\'f3digo de gestos */ \}\
+    saveState() \{ localStorage.setItem("DATA_PLANNER_2026", JSON.stringify(this.trips)); \}\
+    evaluateRoutingState() \{ /* tu l\'f3gica */ \}\
+    renderHubGrid() \{ /* tu l\'f3gica */ \}\
+    // ...\
+\}\
+\
+document.addEventListener("DOMContentLoaded", () => \{ window.App = new TravelAppManager(); \});}

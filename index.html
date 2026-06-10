@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;GeoTravel Planner Ultimate 2026&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="style.css"&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-welcome" class="app-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="welcome-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="welcome-icon"&gt;&lt;i class="fa-solid fa-earth-americas"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2&gt;No tienes viajes activos&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Comienza a organizar tu próxima experiencia mapeada en tiempo real en cualquier parte del mundo.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-primary" id="btn-trigger-create"&gt;&lt;i class="fa-solid fa-plus"&gt;&lt;/i&gt; Iniciar Nuevo Viaje&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-hub" class="app-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="hub-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2&gt;Mis Destinos&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-circle" id="btn-hub-add"&gt;&lt;i class="fa-solid fa-plus"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="hub-trips-grid" class="trips-grid"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-map-companion" class="app-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="map-fullscreen-bg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="google-map-canvas" style="width: 100%; height: 100%; background: #e2e8f0;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="ui-layer-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;header class="floating-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="header-brand"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-back" id="btn-back-to-hub"&gt;&lt;i class="fa-solid fa-arrow-left"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 id="active-trip-title"&gt;DESTINO&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="map-status-toast"&gt;Circuito activo&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="floating-budget"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="budget-title"&gt;Gasto Hoy&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="budget-value" id="day-cost-indicator"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;nav class="floating-day-selector" id="dynamic-day-pills"&gt;&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="floating-filter-scroll"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="filter-pill active" data-filter="all"&gt;&lt;i class="fa-solid fa-layer-group"&gt;&lt;/i&gt; Todo&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="filter-pill" data-filter="Transporte"&gt;&lt;i class="fa-solid fa-bus"&gt;&lt;/i&gt; Rutas&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="filter-pill" data-filter="Atracción"&gt;&lt;i class="fa-solid fa-camera"&gt;&lt;/i&gt; Lugares&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="filter-pill" data-filter="Comida"&gt;&lt;i class="fa-solid fa-utensils"&gt;&lt;/i&gt; Comida&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="filter-pill" data-filter="Alojamiento"&gt;&lt;i class="fa-solid fa-bed"&gt;&lt;/i&gt; Hotel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="floating-feed-panel" id="swipe-sheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="panel-handle-wrapper" id="swipe-handle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="panel-handle-bar"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="panel-stats-strip"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="counter-stops"&gt;&lt;i class="fa-solid fa-route"&gt;&lt;/i&gt; 0 Puntos&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-text-add" id="btn-add-stop"&gt;&lt;i class="fa-solid fa-circle-plus"&gt;&lt;/i&gt; Añadir Parada&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="timeline-cards-root"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal-trip-form" class="modal-overlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Configurar Destino&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group autocomplete-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;País&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="input-country" placeholder="Escribe cualquier país..." autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="suggest-country-list" class="suggestions-dropdown"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group autocomplete-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Ciudad&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="input-city" placeholder="Escribe la ciudad..." autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="suggest-city-list" class="suggestions-dropdown"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Cantidad de Días&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="input-days" min="1" max="30" value="4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="modal-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-secondary" id="btn-close-trip-modal"&gt;Cancelar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-primary" id="btn-save-trip"&gt;Guardar Viaje&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal-stop-form" class="modal-overlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 id="stop-modal-title"&gt;Nueva Parada&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="hidden" id="input-stop-index"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="hidden" id="input-stop-query"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="hidden" id="input-stop-img"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group autocomplete-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Buscar o escribir Lugar / Actividad&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="input-stop-name" placeholder="Ej. Times Square, Bryant Park..." autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="geo-error-badge" class="input-error-label"&gt;&lt;i class="fa-solid fa-triangle-exclamation"&gt;&lt;/i&gt; Este lugar pertenece a otra ciudad o estado&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="autocomplete-suggestions-list" class="suggestions-dropdown"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Horario de Inicio&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="time-picker-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="input-stop-hr"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="01"&gt;01&lt;/option&gt;&lt;option value="02"&gt;02&lt;/option&gt;&lt;option value="03"&gt;03&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="04"&gt;04&lt;/option&gt;&lt;option value="05"&gt;05&lt;/option&gt;&lt;option value="06"&gt;06&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="07"&gt;07&lt;/option&gt;&lt;option value="08" selected&gt;08&lt;/option&gt;&lt;option value="09"&gt;09&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="10"&gt;10&lt;/option&gt;&lt;option value="11"&gt;11&lt;/option&gt;&lt;option value="12"&gt;12&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="input-stop-min"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="00" selected&gt;00&lt;/option&gt;&lt;option value="15"&gt;15&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="30"&gt;30&lt;/option&gt;&lt;option value="45"&gt;45&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="input-stop-ampm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="AM" selected&gt;AM&lt;/option&gt;&lt;option value="PM"&gt;PM&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Categoría&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select id="input-stop-category"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Atracción"&gt;Atracción / Lugar&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Transporte"&gt;Ruta / Transporte&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Comida"&gt;Comida / Restaurante&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Alojamiento"&gt;Alojamiento / Hotel&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Costo (USD)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="input-stop-cost" step="0.01" value="0.00"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Notas de Logística&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="input-stop-notes" rows="2" placeholder="Detalles de transbordos, reservas..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="modal-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-secondary" id="btn-close-stop-modal"&gt;Cancelar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-primary" id="btn-save-stop"&gt;Guardar Parada&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="script.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
